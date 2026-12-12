@@ -1,6 +1,7 @@
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
-const firebaseConfig = {
-  apiKey: "AIzaSyDwfN6M50gl0QuQyqXYjr22FnMLZgIowaU",
+// Didar Ahmad Portfolio — Firebase Web App configuration
+// এই config পাবলিক ওয়েব অ্যাপে ব্যবহারের জন্য। Firestore Security Rules-ই write access নিয়ন্ত্রণ করে।
+window.firebaseConfig = {
+  apiKey: "AIzaSyDwfN6M50gl0QuQqXYjr22FnMLZgIowaU",
   authDomain: "didar-ahmad-portfolio-9b04c.firebaseapp.com",
   projectId: "didar-ahmad-portfolio-9b04c",
   storageBucket: "didar-ahmad-portfolio-9b04c.firebasestorage.app",
