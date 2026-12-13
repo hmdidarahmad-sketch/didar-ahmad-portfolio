@@ -1,42 +1,61 @@
-# Didar Ahmad Portfolio — Liquid Glass + Admin
+# Didar Ahmad Portfolio — নতুন ডিজাইন (v2)
+
+## যে বাগটা খুঁজে পাওয়া গেছে ও ঠিক করা হয়েছে
+`admin.html` পেজ লোড হলেই একটা স্ট্যাটিক লেখা দেখাতো: "Firebase সংযোগের জন্য প্রস্তুত হচ্ছে…"।
+Firebase আসলে ঠিকমতোই কানেক্ট হচ্ছিল এবং লগইনও কাজ করার কথা ছিল — কিন্তু কোডে সফল
+connection-এর পর এই লেখাটা কখনো "সংযোগ সফল হয়েছে" বলে আপডেট করা হতো না। ফলে স্ক্রিনে
+পুরনো "প্রস্তুত হচ্ছে" লেখা চিরকাল থেকে যেত এবং মনে হতো যেন আটকে আছে — যদিও কোনো প্রকৃত
+সমস্যা ছিল না। এটাই কারণ ChatGPT এটা ধরতে পারেনি: কোনো error ছিল না, শুধু status
+মেসেজ কখনো পরিষ্কারভাবে আপডেট হতো না।
+
+এখন ঠিক করা হয়েছে:
+- সফল হলে স্পষ্ট সবুজ ইন্ডিকেটর সহ "Firebase সংযোগ সফল হয়েছে। লগইন করুন।" দেখাবে
+- ব্যর্থ হলে লাল ইন্ডিকেটর সহ আসল কারণ বলবে (ভুল পাসওয়ার্ড, Email/Password sign-in চালু
+  নেই, Admin UID না মেলা, ইত্যাদি — প্রতিটির জন্য আলাদা, স্পষ্ট বাংলা বার্তা)
+- Save/Login বাটন প্রসেস চলাকালীন disable হয়ে থাকবে, যাতে একাধিকবার ক্লিক করে দুটো
+  request না পাঠানো হয়
+
+## যা নতুন করে ডিজাইন করা হয়েছে (index.html)
+আগের ডার্ক "liquid glass" থিমের বদলে একটা উষ্ণ, কারুকাজপূর্ণ ডিজাইন — sand/paper রঙ,
+brass accent, গভীর teal-ink, আর হালকা জ্যামিতিক lattice প্যাটার্ন (ইসলামিক জ্যামিতিক
+নকশার আদলে, খুবই subtle)। পরিবর্তনগুলো:
+- অ্যাসিমেট্রিক hero লেআউট, ছবির জন্য জ্যামিতিক-কাটা ফ্রেম (আগের গোল "অরব" বাদ)
+- প্রজেক্ট সেকশন এখন bento-grid: প্রথম প্রজেক্ট বড় আকারে ফিচার্ড হয় — Admin-এ যেটা
+  উপরে রাখবেন সেটাই সবচেয়ে বড় দেখাবে
+- অভিজ্ঞতা সেকশন এখন সত্যিকারের টাইমলাইন (vertical line + marker)
+- **মোবাইল মেনু যোগ করা হয়েছে** — আগে মোবাইলে nav সম্পূর্ণ অদৃশ্য হয়ে যেত, কোনো
+  বিকল্প ছিল না; এখন হ্যামবার্গার আইকনে ট্যাপ করলে একটা স্লাইড-ইন মেনু খোলে
+- Light/Dark টগল এখন ব্রাউজারে মনে রাখে (localStorage), রিফ্রেশ করলেও একই থিম থাকে
+- স্ক্রল করলে সেকশনগুলো আলতো করে ফেইড-ইন হয়; nav-এ বর্তমান সেকশন আন্ডারলাইন হয়ে দেখায়
 
 ## এই প্যাকেজে যা আছে
-- `index.html`: বাংলা/ইংরেজি পাবলিক পোর্টফোলিও, Liquid Glass UI, Light/Dark theme
-- `admin.html`: Gmail/Password Admin Dashboard
-- `firebase-config.js`: আপনার Portfolio Firebase Web App config বসানোর ফাইল
-- `firestore.rules`: Public read + নির্দিষ্ট Admin UID ছাড়া write বন্ধ রাখার নিরাপত্তা নিয়ম
+- `index.html`: পাবলিক পোর্টফোলিও (নতুন ডিজাইন)
+- `admin.html`: Gmail/Password Admin Dashboard (বাগ ফিক্সসহ, নতুন ডিজাইনের সাথে মেলানো)
+- `firebase-config.js`: অপরিবর্তিত — আপনার আগের config ঠিকই ছিল, তাই হাত দেওয়া হয়নি
+- `firestore.rules`: অপরিবর্তিত — নিয়মগুলো সঠিকভাবেই লেখা ছিল
+- এই README
 
-## গুরুত্বপূর্ণ সীমাবদ্ধতা/ডিজাইন সিদ্ধান্ত
-- Firebase Spark plan-এ থাকার জন্য Firebase Storage ব্যবহার করা হয়নি।
-- Admin থেকে ছবি আপলোড করলে ব্রাউজার ছবিকে WebP-তে ছোট করে Firestore-এর আলাদা image document-এ রাখে। প্রতিটি ছবি 400 KB-এর নিচে রাখতে হবে। বড় ছবি/ভিডিওর জন্য এই পদ্ধতি নয়।
-- Firestore document size limit-এর নিচে রাখার জন্য ছবিগুলো আলাদা document-এ রাখা হয়। অনেক বড়/অনেক ছবি হলে ভবিষ্যতে dedicated image hosting দরকার হতে পারে।
-- `firebase-config.js`-এর config public web config; এটি password নয়। কিন্তু Admin UID-কে Firestore Rules-এ বসানো জরুরি।
-- কোনো Firebase Service Account key, private key বা GitHub token ওয়েবসাইটে রাখবেন না।
+## ডেটা স্ট্রাকচার অপরিবর্তিত
+Firestore-এ ডেটার গঠন (fields, collection নাম) আগের মতোই রাখা হয়েছে, যাতে আপনার
+আগে থেকে Save করা কোনো ডেটা থাকলে (যদি থাকে) নতুন ডিজাইনেও ঠিকভাবে দেখাবে। নতুন করে
+কিছু সেটআপ করতে হবে না — শুধু ফাইলগুলো বদলে দিলেই চলবে।
 
-## সেটআপ (একবার)
-1. ZIP extract করে `index.html`, `admin.html`, `firebase-config.js`, `firestore.rules` একই GitHub repository-র root-এ রাখুন।
-2. Firebase Console-এ শুধু Portfolio project খুলুন; Smart Madrasa project নয়।
-3. Project settings → General → Your apps → Web app → SDK setup and configuration → Config থেকে `apiKey`, `authDomain`, `projectId`, `appId` কপি করে `firebase-config.js`-এ বসান।
-4. Authentication → Sign-in method → Email/Password চালু করুন।
-5. Authentication → Users → Add user থেকে আপনার নিজের Admin Gmail ও শক্তিশালী Password দিয়ে একটিমাত্র account তৈরি করুন। Public sign-up এখানে নেই।
-6. Authentication → Users থেকে ঐ account-এর UID কপি করুন।
-7. Firestore Database → Rules-এ `firestore.rules`-এর সব নিয়ম paste করুন। `PASTE_ADMIN_AUTH_UID`-এর জায়গায় আপনার UID বসান। Publish করুন।
-8. `firebase-config.js`-এ `PASTE_...` কোনো placeholder যেন না থাকে।
-9. GitHub Pages-এ deploy হলে `/admin.html` খুলে লগইন করুন। পাবলিক ওয়েবসাইটে Admin button নেই।
-10. Admin থেকে পরিবর্তন করে Save করুন; পাবলিক সাইট রিফ্রেশ করলে আপডেট দেখা যাবে।
+## সেটআপ (যদি এখনো না করে থাকেন)
+1. `index.html`, `admin.html`, `firebase-config.js`, `firestore.rules` — এই চারটা
+   ফাইল একই GitHub repository-র root-এ রাখুন (পুরনোগুলো replace করে দিন)।
+2. Firebase Console → Authentication → Sign-in method → Email/Password চালু আছে
+   কিনা একবার যাচাই করুন।
+3. Firebase Console → Authentication → Users-এ আপনার Admin account আছে কিনা এবং
+   তার UID, `firestore.rules`-এর ভেতরের UID (`h7TC40scuza5fPrYbPMQuqB5rJG2`)-এর
+   সাথে মিলছে কিনা যাচাই করুন। না মিললে Save করার সময় "permission-denied" error
+   আসবে — এখন নতুন admin.html সেই এররটাও স্পষ্টভাবে বলে দেবে।
+4. Firestore Database → Rules-এ rules আগে থেকেই paste করা থাকলে নতুন করে কিছু
+   করতে হবে না।
+5. GitHub Pages-এ পুশ করার পর `/admin.html` খুলে লগইন করে দেখুন — এবার সংযোগ
+   ইন্ডিকেটর স্পষ্টভাবে সবুজ দেখাবে।
 
-## প্রথমবারের ডেটা
-প্রথম লগইনের পর Admin Dashboard ডিফল্ট পোর্টফোলিও তথ্য দেখাবে। Save চাপলে Firestore-এ `portfolio/main` document তৈরি হবে।
-
-## ছবি আপলোড
-- Admin থেকে JPG/PNG নির্বাচন করুন।
-- ব্রাউজার ছবিকে WebP-তে কমপ্রেস করে Firestore-এ সংরক্ষণ করে।
-- প্রতি ছবির সর্বোচ্চ 400 KB।
-- Firestore free quota ও document limit মাথায় রেখে অপ্রয়োজনীয় বড়/অনেক ছবি আপলোড করবেন না।
-
-## নিরাপত্তা
-- `firestore.rules`-এ সঠিক Admin UID না বসালে write কাজ করবে না।
-- UID কারও সঙ্গে শেয়ার করবেন না।
-- Firebase Authentication-এ অন্য কোনো user account তৈরি করবেন না।
-- Firestore Rules-এ `allow read, write: if true` দেবেন না।
-- GitHub Pages static hosting; `admin.html` লুকানো থাকলেও আসল নিরাপত্তা Firestore Rules ও Authentication দেয়।
+## নিরাপত্তা (অপরিবর্তিত, আগের মতোই গুরুত্বপূর্ণ)
+- UID কারও সঙ্গে শেয়ার করবেন না
+- Firebase Authentication-এ অন্য কোনো user account তৈরি করবেন না
+- Firestore Rules-এ `allow read, write: if true` কখনো দেবেন না
+- কোনো Firebase Service Account key বা GitHub token ওয়েবসাইটে রাখবেন না
